@@ -1,0 +1,37 @@
+name: 24/7 Social Media Automation                                          │
+│                                                                              │
+│  on:                                                                         │
+│    schedule:                                                                 │
+│      - cron: '0 * * * *'                                                     │
+│    workflow_dispatch:                                                        │
+│                                                                              │
+│  jobs:                                                                       │
+│    post-to-facebook:                                                         │
+│      runs-on: ubuntu-latest                                                  │
+│      steps:                                                                  │
+│        - name: Checkout code                                                 │
+│          uses: actions/checkout@v3                                           │
+│                                                                              │
+│        - name: Setup Node.js                                                 │
+│          uses: actions/setup-node@v3                                         │
+│          with:                                                               │
+│            node-version: '18'                                                │
+│                                                                              │
+│        - name: Install dependencies                                          │
+│          run: |                                                              │
+│            cd automation                                                     │
+│            npm install                                                       │
+│                                                                              │
+│        - name: Run Social Media Bot                                          │
+│          env:                                                                │
+│            GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}                     │
+│            FACEBOOK_ACCESS_TOKEN: ${{ secrets.FACEBOOK_ACCESS_TOKEN }}       │
+│            FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}                 │
+│            AMAZON_TAG: ${{ secrets.AMAZON_TAG }}                             │
+│          run: |                                                              │
+│            cd automation                                                     │
+│            node social-media-bot.js                                          │
+│                                                                              │
+│        - name: Log success                                                   │
+│          run: echo "✅ Social media post created successfully!"              │
+│                                     
